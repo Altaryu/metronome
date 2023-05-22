@@ -1,0 +1,158 @@
+#!/bin/sh
+#######################################################################
+## - acceptance-test.sh
+## - Assignment 2 - Metronome
+## - @reference - Assignment 2 instruction page
+## - @author Elizabeth Garland - garl0047@algonquinlive.com
+#######################################################################
+#Acceptance Test
+echo "********************************************"
+echo "Unit Test [A] \n./metronome &"
+echo "Expected: ./metronome <bpm> <tsTop> <tsBottom>"
+./metronome &
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [B] \n./metronome 120 2 4&"
+echo "Expected: metronome runs at 1 measure per second; outputs '|1&2&'"
+./metronome 120 2 4 &
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [C] \ncat /dev/local/metronome"
+echo "Expected: [metronome: 120 beats/min, time signature 2/4, secs-per-beat: 0.25, nanoSecs: 250000000]"
+cat /dev/local/metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [D] \ncat /dev/local/metronome-help"
+echo "Expected: outputs information regarding the metronome resmgr's API"
+cat /dev/local/metronome-help
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [E] \necho set 100 2 4 > /dev/local/metronome"
+echo "Expected: metronome changes settings to: 100 bpm in 2/4 time; run-time behaviour of metronome changes to 100 bpm in 2/4 time."
+echo set 100 2 4 > /dev/local/metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [F] \ncat /dev/local/metronome"
+echo "Expected: [metronome: 100 beats/min, time signature 2/4, secs-per-beat: 0.30, nanoSecs: 300000000]"
+cat /dev/local/metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [G] \necho set 200 5 4 > /dev/local/metronome"
+echo "Expected: metronome changes settings to: 200 bpm in 5/4 time; run-time behaviour of metronome changes to 200 bpm in 5/4 time."
+echo set 200 5 4 > /dev/local/metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [H] \ncat /dev/local/metronome"
+echo "Expected: [metronome: 200 beats/min, time signature 5/4, secs-per-beat: 0.15, nanoSecs: 150000000]"
+cat /dev/local/metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [I] \necho stop > /dev/local/metronome"
+echo "Expected: metronome stops running; metronome resmgr is still running as a process."
+echo stop > /dev/local/metronome
+pidin | grep metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [J] \necho start > /dev/local/metronome"
+echo "Expected: metronome starts running again at 200 bpm in 5/4 time, which is the last setting; metronome resmgr is still running as a process."
+echo start > /dev/local/metronome
+pidin | grep metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [K] \ncat /dev/local/metronome"
+echo "Expected: [metronome: 200 beats/min, time signature 5/4, secs-per-beat: 0.15, nanoSecs: 150000000]"
+cat /dev/local/metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [L] \necho stop > /dev/local/metronome"
+echo "Expected: metronome stops running; metronome resmgr is still running as a process."
+echo stop > /dev/local/metronome
+pidin | grep metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [M] \necho stop > /dev/local/metronome"
+echo "Expected: metronome remains stopped; metronome resmgr is still running as a process."
+echo stop > /dev/local/metronome
+pidin | grep metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [N] \necho start > /dev/local/metronome"
+echo "Expected: metronome starts running again at 200 bpm in 5/4 time, which is the last setting; metronome resmgr is still running as a process."
+echo start > /dev/local/metronome
+pidin | grep metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [O] \necho start > /dev/local/metronome"
+echo "Expected: metronome is still running again at 200 bpm in 5/4 time, which is the last setting; metronome resmgr is still running as a process."
+echo start > /dev/local/metronome
+pidin | grep metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [P] \ncat /dev/local/metronome"
+echo "Expected: [metronome: 200 beats/min, time signature 5/4, secs-per-beat: 0.15, nanoSecs: 150000000]"
+cat /dev/local/metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [Q] \necho pause 3 > /dev/local/metronome"
+echo "Expected: metronome continues on next beat (not next measure)."
+echo pause 3 > /dev/local/metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [R] \necho pause 10 > /dev/local/metronome"
+echo "Expected: 'Integer is not between 1 and 9.', and metronome continues to run."
+echo pause 10 > /dev/local/metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [S] \necho bogus > /dev/local/metronome"
+echo "Expected: Error - 'bogus' is not a valid command., and metronome continues to run."
+echo bogus > /dev/local/metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [T] \necho set 120 2 4 > /dev/local/metronome"
+echo "Expected: metronome changes settings to: 120 bpm in 2/4 time; run-time behaviour of metronome changes to 120 bpm in 2/4 time."
+echo set 120 2 4 > /dev/local/metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [U] \ncat /dev/local/metronome"
+echo "Expected: [metronome: 120 beats/min, time signature 2/4, secs-per-beat: 0.25, nanoSecs: 250000000]"
+cat /dev/local/metronome
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [V] \ncat /dev/local/metronome-help"
+echo "Expected: outputs information regarding the metronome resmgr's API"
+cat /dev/local/metronome-help
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [W] \necho Writes-Not-Allowed > /dev/local/metronome-help"
+echo "Expected: 'metronome-help' cannot be written to., and metronome continues to run."
+echo Writes-Not-Allowed > /dev/local/metronome-help
+echo "********************************************"
+sleep 15
+echo "\n********************************************"
+echo "Unit Test [X] \necho quit > /dev/local/metronome"
+echo "Expected: metronome gracefully terminates"
+echo quit > /dev/local/metronome
+pidin | grep metronome
+exit 0
