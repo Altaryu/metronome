@@ -15,9 +15,16 @@ if writing is attempted, Acceptance test includes unit tests for 'cat /dev/local
 
 On set, metronome will change run-time behavior to the given bpm in the given time inputted by the user; the bpm
 can be whatever amount the user specifies (ex. 100, 120, 200, etc), but the values given for the time must match
-the 1st and 2nd sub-items in one of the t[][] arrays items, otherwise the metronome will continue running with the
-previous set bpm and time; if the time matches an array item, it will complete the measure it is on with the previous
-set bpm and time, before switching to the new measure with the new bpm and time.
+the 1st and 2nd sub-items in one of the t[][] arrays items (ex. 2 4; the 3rd sub-items refer to the number of intervals 
+needed to complete a measure), otherwise the metronome will continue running with the previous set bpm and time; 
+if the time matches an array item, it will complete the measure it is on with the previous set bpm and time, before 
+switching to the new measure with the new bpm and time. Acceptance test includes unit tests of this method;
+
+On stop, metronome will cease running until start is entered, after which it will continue running on the same
+bpm and time, Acceptance test includes unit tests of these methods;
+
+On pause <int>, Timer is set to <int> seconds and continues on the next beat, if <int> is not between 1-9,
+an error message will be displayed, Acceptance test includes unit tests for valid and invalid inputs;
 
 On quit, metronome gracefully terminates with EXIT_SUCCESS, and Acceptance test includes unit test for
 'echo quit > /dev/local/metronome';
@@ -28,9 +35,6 @@ this method;
 
 Entering './metronome' will display a usage message, 'echo bogus > /dev/local/metronome' will display an error
 message, Acceptance test includes unit tests of all error states;
-
-On pause <int> Timer is set to <int> seconds and continues on the next beat, if <int> is not between 1-9,
-an error message will be displayed, Acceptance test includes unit tests for valid and invalid inputs;
 
 Acceptance test script named acceptance-test.sh, script runs on Neutrino, script covers all test scenarios
 outlined in the Assignment 2 help document.
